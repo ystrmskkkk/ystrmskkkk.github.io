@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тимофей: дизайн, сайты и тексты в Томске</title>
+<meta name="description" content="Дизайнер, копирайтер и веб-разработчик из Томска. Дизайн для соцсетей, сайты, тексты, Telegram-боты.">
+<meta name="theme-color" content="#1A0909">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1A0909;          /* бордово-чёрный */
+  --bg-deep:#120606;
+  --panel:#2A1112;       /* карточки */
+  --panel-hi:#3A1A1B;
+  --cream:#F4ECC8;       /* основной светлый */
+  --cream-dim:#C9BDA0;   /* вторичный текст на тёмном */
+  --ink:#1A0909;         /* текст на кремовом */
+  --ink-soft:#5B4038;
+  --line:rgba(244,236,200,.14);
+  --display:"Oswald","Arial Narrow",sans-serif;
+  --text:"Onest",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --wrap:min(1180px, 100% - 40px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--cream);
+  font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px;border-radius:4px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.h2{margin:0 0 14px;font:700 clamp(40px,6vw,76px)/.95 var(--display);text-transform:uppercase;letter-spacing:-.005em}
+.lead{margin:0 0 44px;max-width:36em;color:var(--cream-dim)}
+
+/* ---------- Кнопки: нажатие с глубиной ---------- */
+.btn{
+  --d:4px;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;
+  border:0;border-radius:999px;cursor:pointer;text-decoration:none;font-weight:600;font-size:16px;
+  background:var(--cream);color:var(--ink);box-shadow:0 var(--d) 0 #A89A72;
+  transition:transform .12s var(--ease), box-shadow .12s var(--ease), background .2s;user-select:none;touch-action:manipulation;
+}
+.btn:hover{background:#FFF7D6}
+.btn:active,.btn.is-pressed{transform:translateY(var(--d));box-shadow:0 0 0 #A89A72}
+.btn--ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px var(--line), 0 var(--d) 0 transparent}
+.btn--ghost:hover{background:rgba(244,236,200,.06)}
+.btn--ghost:active{box-shadow:inset 0 0 0 1.5px var(--cream-dim)}
+.btn--dark{background:var(--ink);color:var(--cream);box-shadow:0 var(--d) 0 #000}
+.btn--dark:hover{background:#2A1112}
+.btn--dark:active{box-shadow:0 0 0 #000}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- Шапка ---------- */
+.top{position:sticky;top:0;z-index:5;background:rgba(26,9,9,.82);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.is-scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.mark{font:700 22px/1 var(--display);text-decoration:none;letter-spacing:.02em}
+.top nav{display:flex;gap:28px}
+.top nav a{text-decoration:none;color:var(--cream-dim);font-size:15px;font-weight:500;transition:color .2s}
+.top nav a:hover{color:var(--cream)}
+.socials{display:flex;gap:8px}
+.ico{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;
+  background:var(--panel);transition:transform .12s var(--ease), background .2s;
+}
+.ico:hover{background:var(--panel-hi)}
+.ico:active{transform:scale(.88)}
+.ico svg{width:18px;height:18px}
+
+/* ---------- Первый экран ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;display:flex;align-items:center;min-height:min(78vh,680px)}
+.hero-text{position:relative;z-index:1;padding:72px 0 88px}
+.hero h1{margin:0;font:700 clamp(64px,22vw,230px)/.92 var(--display);text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:anywhere}
+.hero-sub{margin:22px 0 36px;max-width:28em;font-size:18px;color:var(--cream-dim)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+/* Фото: положите вырезанное фото без фона в img/me.png */
+
+/* ---------- Новогодний раздел (после праздников удалите этот блок CSS и секцию season) ---------- */
+.season{padding:100px 0;border-bottom:1px solid var(--line);background:var(--bg-deep)}
+.season .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.season-days{display:inline-flex;align-items:baseline;gap:10px;margin-bottom:22px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--panel)}
+.season-days b{display:grid;place-items:center;min-width:44px;height:36px;padding:0 10px;border-radius:999px;background:var(--cream);color:var(--ink);font:700 20px/1 var(--display)}
+.season-days span{font-size:14px;color:var(--cream-dim)}
+.season ul{margin:0 0 30px;padding:0;list-style:none;display:grid;gap:10px}
+.season li{display:flex;gap:12px;align-items:baseline;color:var(--cream-dim)}
+.season li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--cream);transform:translateY(-2px)}
+.season-buy{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.season-price{font:700 48px/1 var(--display)}
+.season-note{margin:18px 0 0;font-size:14px;color:var(--cream-dim)}
+.vk{background:var(--cream);color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.cover{position:relative;aspect-ratio:3/1.25;overflow:hidden;touch-action:pan-y;cursor:ew-resize}
+.cover .layer{position:absolute;inset:0}
+.cover .after{clip-path:inset(0 0 0 var(--cut,50%))}
+.cover svg{width:100%;height:100%;display:block}
+.handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:0;pointer-events:none}
+.handle::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:var(--cream)}
+.handle span{position:absolute;top:50%;left:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--cream);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:transform .15s var(--ease)}
+.cover.is-dragging .handle span{transform:scale(1.12)}
+.handle svg{width:22px;height:22px}
+.cover input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.cover input:focus-visible + .handle span{outline:2px solid var(--cream);outline-offset:3px}
+.tag{position:absolute;top:12px;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(244,236,200,.94);color:var(--ink);pointer-events:none}
+.tag--before{left:12px}.tag--after{right:12px}
+.vk-meta{display:flex;align-items:center;gap:14px;padding:0 20px 18px}
+.vk-ava{position:relative;width:72px;height:72px;margin-top:-28px;border-radius:50%;border:4px solid var(--cream);flex:none;background:var(--ink);display:grid;place-items:center;color:var(--cream);font:700 24px var(--display)}
+.vk-name{font-weight:600;line-height:1.2;padding-top:10px}
+.vk-sub{font-size:14px;color:var(--ink-soft)}
+.demo-note{margin:16px 4px 0;font-size:14px;color:var(--cream-dim)}
+@property --cut{syntax:"<percentage>";inherits:true;initial-value:50%}
+@keyframes peek{0%{--cut:50%}35%{--cut:18%}70%{--cut:66%}100%{--cut:50%}}
+.cover.peek{animation:peek 1.8s var(--ease) both}
+
+/* ---------- Обо мне ---------- */
+.about{padding:110px 0}
+.about .wrap > div{display:grid;grid-template-columns:.8fr 1.2fr;column-gap:64px;align-items:start}
+.about .h2{grid-row:1 / span 3}
+.about p{grid-column:2}
+.about p{margin:0 0 18px;max-width:34em;color:var(--cream-dim)}
+.about p strong{color:var(--cream);font-weight:600}
+
+/* ---------- Услуги ---------- */
+.services{padding:110px 0;background:var(--bg-deep)}
+.price-list{border-top:1px solid var(--line)}
+.price-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 130px auto;gap:28px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.price-row h3{margin:0;font:700 clamp(22px,2.4vw,28px)/1.05 var(--display);text-transform:uppercase}
+.price-row p{margin:0;color:var(--cream-dim);font-size:15px;max-width:36em}
+.price-row .svc-price{font-weight:600;white-space:nowrap;text-align:right}
+.price-row .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* ---------- Работы ---------- */
+.works{padding:110px 0}
+.works-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.works-head .h2{margin:0}
+.filters{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--panel);overflow-x:auto;scrollbar-width:none}
+.filters button{
+  border:0;background:none;cursor:pointer;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:500;color:var(--cream-dim);
+  white-space:nowrap;transition:background .2s,color .2s,transform .12s var(--ease);
+}
+.filters button:active{transform:scale(.94)}
+.filters button[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.work{
+  text-align:left;border:0;padding:0;background:none;cursor:pointer;
+  transition:transform .14s var(--ease), opacity .25s;
+}
+.work:active{transform:scale(.97)}
+.work[hidden]{display:none}
+.work .pic{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:var(--panel)}
+.work .pic > img,.work .pic > svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.work h3{margin:14px 2px 2px;font-size:17px;font-weight:600}
+.work p{margin:0 2px;font-size:14px;color:var(--cream-dim)}
+
+.work .count{position:absolute;right:12px;top:12px;padding:6px 11px;border-radius:999px;background:rgba(18,6,6,.82);color:var(--cream);font-size:13px;font-weight:600;backdrop-filter:blur(4px)}
+
+/* ---------- Шторка ---------- */
+dialog.sheet{
+  width:min(680px,100%);max-height:92dvh;margin:auto auto 0;padding:0;border:0;border-radius:26px 26px 0 0;
+  background:var(--panel);color:var(--cream);overflow:auto;
+}
+@media (min-width:760px){dialog.sheet{margin:auto;border-radius:26px}}
+dialog.sheet::backdrop{background:rgba(8,2,2,.7);backdrop-filter:blur(4px)}
+dialog.sheet[open]{animation:sheet-in .36s var(--ease)}
+dialog.sheet.is-closing{animation:sheet-out .2s ease-in forwards}
+@keyframes sheet-in{from{transform:translateY(40px);opacity:0}}
+@keyframes sheet-out{to{transform:translateY(40px);opacity:0}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:12px auto 0}
+.sheet .pic{position:relative;margin:16px;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:var(--bg)}
+.sheet .pic > img,.sheet .pic > svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sheet .pic.has-gallery{aspect-ratio:auto;background:var(--bg-deep)}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gallery::-webkit-scrollbar{display:none}
+.gallery figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;padding:14px 14px 0}
+.gallery img{max-width:100%;max-height:min(58dvh,560px);width:auto;height:auto;border-radius:10px}
+.gal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 14px}
+.gal-cap{font-size:14px;color:var(--cream-dim)}
+.gal-nav{display:flex;gap:8px}
+.gal-nav button{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:var(--panel-hi);color:var(--cream);display:grid;place-items:center;transition:transform .12s var(--ease), opacity .2s}
+.gal-nav button:active{transform:scale(.88)}
+.gal-nav button:disabled{opacity:.35;cursor:default}
+.gal-nav svg{width:18px;height:18px}
+.sheet .body{padding:4px 28px 28px}
+.sheet h3{outline:none;margin:0 0 16px;font:700 32px/1 var(--display);text-transform:uppercase}
+.sheet dl{margin:0 0 26px;display:grid;gap:14px}
+.sheet dt{font-weight:600}
+.sheet dd{margin:2px 0 0;color:var(--cream-dim)}
+.sheet .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- Как работаю ---------- */
+.process{padding:110px 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);counter-reset:s}
+.steps li{counter-increment:s;padding:28px 24px 0 0}
+.steps li::before{content:counter(s);display:block;margin-bottom:16px;font:700 44px/1 var(--display);color:var(--cream)}
+.steps h3{margin:0 0 6px;font-size:18px;font-weight:600}
+.steps p{margin:0;font-size:15px;color:var(--cream-dim);max-width:22em}
+
+/* ---------- Контакты: бриф ---------- */
+.contact{padding:110px 0;background:var(--cream);color:var(--ink)}
+.contact .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.contact .h2{color:var(--ink)}
+.contact .lead{color:var(--ink-soft);margin-bottom:28px}
+.direct{display:grid;gap:10px;max-width:360px}
+.direct .btn{justify-content:flex-start;padding:0 22px}
+form.brief{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:30px;border-radius:26px;background:#EADFB4}
+.field{display:grid;gap:6px}
+.field.wide{grid-column:1/-1}
+.field label{font-size:14px;font-weight:600}
+.field input,.field textarea,.field select{
+  width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(26,9,9,.18);background:var(--cream);color:var(--ink);
+  transition:border-color .2s, box-shadow .2s;
+}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(26,9,9,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{
+  display:inline-block;padding:9px 15px;border-radius:999px;border:1.5px solid rgba(26,9,9,.25);font-size:14px;font-weight:500;
+  transition:background .15s,color .15s,transform .12s var(--ease);
+}
+.chips label:active span{transform:scale(.94)}
+.chips input:checked + span{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chips input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+.brief .send{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.brief .hint{font-size:13px;color:var(--ink-soft);max-width:28em}
+.err{font-size:13px;color:#9B1C1C;min-height:1em}
+
+.foot{background:var(--bg-deep);padding:34px 0;color:var(--cream-dim);font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sign{font:500 30px/1 var(--display);color:var(--cream)}
+
+/* Тост */
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:20;
+  transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:14px 20px;border-radius:14px;
+  background:var(--cream);color:var(--ink);font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.45);
+  transition:transform .3s var(--ease), opacity .3s;
+}
+.toast.is-on{transform:translate(-50%,0);opacity:1}
+
+/* Одна загрузочная сцена: заголовок поднимается из-под линии */
+.hero h1 span{display:block;animation:rise .9s var(--ease) both}
+.hero h1 span + span{animation-delay:.08s}
+@keyframes rise{from{transform:translateY(30%);opacity:0}}
+
+/* ---------- Адаптив ---------- */
+@media (max-width:980px){
+  .season .wrap{grid-template-columns:1fr;gap:40px}
+  .top nav{display:none}
+  .hero .wrap{flex-direction:column;align-items:stretch;min-height:0}
+  .hero-text{padding:48px 0 8px}
+    .contact .wrap{grid-template-columns:1fr;gap:40px}
+  .about .wrap > div{grid-template-columns:1fr}
+  .about .h2{grid-row:auto}
+  .about p{grid-column:1}
+    .work-grid{grid-template-columns:1fr 1fr}
+  .price-row{grid-template-columns:1fr auto;gap:10px 20px}
+  .price-row p{grid-column:1/-1;grid-row:2}
+  .price-row .svc-price{grid-row:1;grid-column:2}
+  .price-row .btn{grid-row:3;justify-self:start}
+  .steps{grid-template-columns:1fr 1fr;row-gap:36px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .about,.services,.works,.process,.contact,.season{padding:72px 0}
+  .season-price{font-size:40px}
+  .season-buy .btn{flex:1 1 100%}
+  .work-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  form.brief{grid-template-columns:1fr;padding:20px}
+  .hero .actions .btn{flex:1 1 100%}
+  .socials .ico:not(:first-child){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="mark" href="#">Тимофей</a>
+    <nav aria-label="Разделы">
+      <a href="#season">Новый год</a>
+      <a href="#about">Обо мне</a>
+      <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="socials">
+      <a class="ico" href="https://t.me/ystrmskkkkkk" target="_blank" rel="noopener" aria-label="Telegram" data-haptic>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9.6 14l8.6-5.4c.4-.3.8-.1.5.2l-7.2 6.5-.3 3.1L9.6 14Z"/></svg>
+      </a>
+      <a class="ico" href="https://vk.ru/ystrmskkkkkkkk" target="_blank" rel="noopener" aria-label="ВКонтакте" data-haptic>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 17.5c-5.5 0-8.6-3.8-8.7-10h2.7c.1 4.6 2.1 6.5 3.7 6.9V7.5h2.6v4c1.6-.2 3.2-2 3.8-4h2.5c-.4 2.4-2.2 4.2-3.5 4.9 1.3.6 3.3 2.2 4.1 5.1h-2.8c-.6-1.9-2.1-3.4-4.1-3.6v3.6h-.3Z"/></svg>
+      </a>
+      <a class="ico" href="https://github.com/ystrmskkkk" target="_blank" rel="noopener" aria-label="GitHub" data-haptic>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1><span>Тимофей</span></h1>
+        <p class="hero-sub">Дизайн для соцсетей, сайты и тексты для бизнеса в Томске. Делаю афиши турниров и карточки акций для киберарены Colizeum.</p>
+        <div class="actions">
+          <a class="btn" href="#contact" data-haptic>Обсудить проект</a>
+          <a class="btn btn--ghost" href="#works" data-haptic>Смотреть работы</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- НОВОГОДНИЙ РАЗДЕЛ: после праздников удалите эту секцию целиком -->
+  <section class="season" id="season">
+    <div class="wrap">
+      <div>
+        <div class="season-days"><b id="daysLeft">–</b><span id="daysLabel">дней до Нового года</span></div>
+        <h2 class="h2">Новогоднее оформление</h2>
+        <p class="lead">Обновлю ваше сообщество к праздникам за один день, пока клиенты выбирают, где купить подарки и отметить.</p>
+        <ul>
+          <li>Новогодняя обложка для VK или Telegram</li>
+          <li>3 поста с текстами под ваши акции</li>
+          <li>3 сторис</li>
+          <li>Бесплатный эскиз до оплаты</li>
+        </ul>
+        <div class="season-buy">
+          <span class="season-price">2 000 ₽</span>
+          <a class="btn" href="#contact" data-service="Новогодний пакет" data-haptic>Заказать пакет</a>
+        </div>
+        <p class="season-note">Принимаю заказы до 27 декабря.</p>
+      </div>
+
+      <div>
+        <div class="vk">
+          <div class="cover" id="cover">
+            <!-- ДО. Можно заменить на <img src="img/before.jpg" alt=""> -->
+            <div class="layer before" aria-hidden="true">
+              <svg viewBox="0 0 750 312" preserveAspectRatio="xMidYMid slice">
+                <rect width="750" height="312" fill="#E8B26A"/>
+                <circle cx="640" cy="60" r="120" fill="#D9893C"/>
+                <circle cx="110" cy="290" r="150" fill="#C9702E" opacity=".7"/>
+                <g fill="#A4541F" opacity=".8">
+                  <ellipse cx="560" cy="210" rx="34" ry="16" transform="rotate(-30 560 210)"/>
+                  <ellipse cx="610" cy="170" rx="26" ry="12" transform="rotate(20 610 170)"/>
+                  <ellipse cx="250" cy="70" rx="22" ry="10" transform="rotate(40 250 70)"/>
+                </g>
+                <text x="48" y="150" font-family="Onest, sans-serif" font-weight="600" font-size="38" fill="#5A2E10">Тыквенный латте</text>
+                <text x="48" y="192" font-family="Onest, sans-serif" font-size="22" fill="#5A2E10" opacity=".8">осеннее меню, сентябрь – ноябрь</text>
+              </svg>
+            </div>
+            <!-- ПОСЛЕ. Можно заменить на <img src="img/after.jpg" alt=""> -->
+            <div class="layer after" aria-hidden="true">
+              <svg viewBox="0 0 750 312" preserveAspectRatio="xMidYMid slice">
+                <rect width="750" height="312" fill="#1A0909"/>
+                <path d="M0 40 Q 187 95 375 40 T 750 40" fill="none" stroke="#3A1A1B" stroke-width="2"/>
+                <g>
+                  <circle cx="40" cy="52" r="7" fill="#F2C14E"/><circle cx="110" cy="70" r="7" fill="#E5574B"/>
+                  <circle cx="180" cy="78" r="7" fill="#F4ECC8"/><circle cx="250" cy="72" r="7" fill="#F2C14E"/>
+                  <circle cx="320" cy="52" r="7" fill="#E5574B"/><circle cx="430" cy="48" r="7" fill="#F4ECC8"/>
+                  <circle cx="500" cy="68" r="7" fill="#F2C14E"/><circle cx="570" cy="78" r="7" fill="#E5574B"/>
+                  <circle cx="640" cy="70" r="7" fill="#F4ECC8"/><circle cx="710" cy="52" r="7" fill="#F2C14E"/>
+                </g>
+                <g fill="#F4ECC8" opacity=".5">
+                  <circle cx="610" cy="150" r="3"/><circle cx="680" cy="210" r="2"/><circle cx="560" cy="250" r="2.5"/>
+                  <circle cx="700" cy="130" r="2"/><circle cx="470" cy="200" r="2"/><circle cx="650" cy="280" r="3"/>
+                </g>
+                <path d="M620 290 L660 170 L700 290 Z" fill="#2C6B52"/><path d="M632 240 L660 150 L688 240 Z" fill="#358062"/>
+                <rect x="654" y="290" width="12" height="16" fill="#C9873E"/>
+                <text x="48" y="168" font-family="Oswald, sans-serif" font-weight="700" font-size="46" fill="#F4ECC8">ГЛИНТВЕЙН</text>
+                <text x="48" y="218" font-family="Oswald, sans-serif" font-weight="700" font-size="46" fill="#F4ECC8">И ИМБИРНЫЕ ПРЯНИКИ</text>
+                <text x="48" y="256" font-family="Onest, sans-serif" font-size="22" fill="#C9BDA0">новогоднее меню до 31 декабря</text>
+              </svg>
+            </div>
+            <span class="tag tag--before">Было</span>
+            <span class="tag tag--after">Стало</span>
+            <input type="range" min="0" max="100" value="50" id="cut" aria-label="Сравнить обложку до и после: потяните влево или вправо">
+            <div class="handle" aria-hidden="true"><span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1A0909" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+            </span></div>
+          </div>
+          <div class="vk-meta">
+            <div class="vk-ava">ТУ</div>
+            <div>
+              <div class="vk-name">Кофейня «Тёплый угол»</div>
+              <div class="vk-sub">Кафе в Томске, 2 431 подписчик</div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-note">Потяните ползунок, чтобы сравнить обложку до и после.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div>
+        <h2 class="h2">Обо мне</h2>
+        <p>Меня зовут <strong>Тимофей</strong>, я учусь в <strong>ТУСУРе</strong>. Рисую макеты, пишу тексты и программирую, поэтому сайт или оформление группы могу сделать целиком сам, без дизайнера и копирайтера на стороне.</p>
+        <p>Работаю в Figma и Photoshop, верстаю на HTML и CSS, пишу на Python и Java.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2 class="h2">Что я делаю</h2>
+      <p class="lead">Цену называю до начала работы и не меняю. Работаю как самозанятый, выдаю чек.</p>
+      <div class="price-list">
+        <div class="price-row">
+          <h3>Дизайн для соцсетей</h3>
+          <p>Оформление группы VK и Telegram-канала, посты, сторис, баннеры, карточки акций.</p>
+          <span class="svc-price">от 2 000 ₽</span>
+          <a class="btn btn--ghost" href="#contact" data-service="Дизайн для соцсетей" data-haptic>Заказать</a>
+        </div>
+        <div class="price-row">
+          <h3>Сайты</h3>
+          <p>Сайт-визитка или одностраничный сайт: макет, тексты, вёрстка под телефон, публикация.</p>
+          <span class="svc-price">от 5 000 ₽</span>
+          <a class="btn btn--ghost" href="#contact" data-service="Сайт или лендинг" data-haptic>Заказать</a>
+        </div>
+        <div class="price-row">
+          <h3>Тексты</h3>
+          <p>Посты и контент-планы, тексты для сайта, описания товаров и услуг.</p>
+          <span class="svc-price">от 500 ₽</span>
+          <a class="btn btn--ghost" href="#contact" data-service="Тексты" data-haptic>Заказать</a>
+        </div>
+        <div class="price-row">
+          <h3>Telegram-боты</h3>
+          <p>Запись клиентов, приём заказов, ответы на частые вопросы. Заявки приходят вам в Telegram.</p>
+          <span class="svc-price">от 4 000 ₽</span>
+          <a class="btn btn--ghost" href="#contact" data-service="Telegram-бот" data-haptic>Заказать</a>
+        </div>
+        <div class="price-row">
+          <h3>Фирменный стиль</h3>
+          <p>Логотип, цвета, шрифты и шаблоны для соцсетей, меню и вывески.</p>
+          <span class="svc-price">от 3 000 ₽</span>
+          <a class="btn btn--ghost" href="#contact" data-service="Фирменный стиль" data-haptic>Заказать</a>
+        </div>
+        <div class="price-row">
+          <h3>Скрипты на Python</h3>
+          <p>Выгрузки, отчёты в Excel, обработка таблиц, сбор данных с сайтов.</p>
+          <span class="svc-price">от 2 000 ₽</span>
+          <a class="btn btn--ghost" href="#contact" data-service="Автоматизация" data-haptic>Заказать</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="works" id="works">
+    <div class="wrap">
+      <div class="works-head">
+        <div>
+          <h2 class="h2">Работы</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Фильтр работ">
+          <button type="button" data-filter="all" aria-pressed="true" data-haptic>Все</button>
+          <button type="button" data-filter="design" aria-pressed="false" data-haptic>Дизайн</button>
+          <button type="button" data-filter="web" aria-pressed="false" data-haptic>Сайты</button>
+          <button type="button" data-filter="text" aria-pressed="false" data-haptic>Тексты</button>
+          <button type="button" data-filter="code" aria-pressed="false" data-haptic>Боты и код</button>
+        </div>
+      </div>
+
+      <!--
+        ЗАМЕНА: положите картинки в img/ и замените <svg>…</svg> внутри .pic на
+        <img src="img/work1.jpg" alt="Описание" loading="lazy">
+        data-cat: design | web | text | code. Тексты шторки — в атрибутах data-*.
+      -->
+      <div class="work-grid" id="workGrid">
+        <button class="work" type="button" data-cat="design" data-haptic
+          data-title="Афиши турниров для Colizeum"
+          data-task="Киберарене Colizeum в Томске нужны были афиши турниров для соцсетей. Турниры проходят вместе с томским отделением Федерации компьютерного спорта."
+          data-did="Афиши турниров по Counter-Strike 2 и EA Sports FC 26: идея, коллаж, типографика, вся информация для участников — дата, формат, адрес."
+          data-time=""
+          data-result=""
+          data-images="img/colizeum-tournament-cs2-target.jpg|Турнир по Counter-Strike 2, 19 апреля;img/colizeum-tournament-fc26.jpg|Турнир по EA Sports FC 26, 5 июля;img/colizeum-tournament-cs2-lan.jpg|LAN-турнир по Counter-Strike 2, 18 июля">
+          <div class="pic"><img src="img/colizeum-tournament-cs2-target.jpg" alt="Афиша турнира по Counter-Strike 2 для Colizeum" loading="lazy"><span class="count">3 афиши</span></div>
+          <h3>Афиши турниров</h3>
+          <p>Киберарена Colizeum, Томск</p>
+        </button>
+
+        <button class="work" type="button" data-cat="design" data-haptic
+          data-title="Карточки акций для Colizeum"
+          data-task="Клубу нужно было рассказывать гостям о постоянных акциях так, чтобы условия читались за секунду."
+          data-did="Серия карточек для соцсетей в фирменных цветах клуба: крупный заголовок с выгодой, иллюстрация и условия акции."
+          data-time=""
+          data-result=""
+          data-images="img/colizeum-promo-win-game.jpg|«Победи в игре — получи час в подарок»;img/colizeum-promo-friend.jpg|«Приведи друга — получи бонусы на баланс»;img/colizeum-promo-win-admin.jpg|«Выиграй админа — получи час в подарок»">
+          <div class="pic"><img src="img/colizeum-promo-friend.jpg" alt="Карточка акции «Приведи друга» для Colizeum" loading="lazy"><span class="count">3 карточки</span></div>
+          <h3>Карточки акций</h3>
+          <p>Киберарена Colizeum, Томск</p>
+        </button>
+
+        <button class="work" type="button" data-cat="web" data-haptic
+          data-title="PERO: классика как игра"
+          data-task="Мой собственный проект. Школьную классику часто не дочитывают: текст длинный, язык устаревший. Хотелось сделать чтение похожим на прохождение игры, как курс в Duolingo."
+          data-did="Веб-приложение без фреймворков: книга разбита на акты и уровни, после отрывка идут вопросы по тексту, в финалах актов мини-игры на canvas, карта путешествия, коллекция карточек героев, словарь устаревших слов, темы «Бумага» и «Ночь». Работает как PWA: ставится на экран телефона и открывается без интернета."
+          data-time=""
+          data-result="Целиком можно пройти «Капитанскую дочку», «Шинель» и «Маленького принца». Лучше всего открывать с телефона."
+          data-link="https://ystrmskkkk.github.io/PERO/"
+          data-code="https://github.com/ystrmskkkk/PERO"
+          data-images="img/pero-library.jpg|Библиотека с фильтром по возрасту;img/pero-map.jpg|Карта акта: места из повести открываются по мере чтения">
+          <div class="pic"><img src="img/pero-cover.jpg" alt="Экраны приложения PERO: библиотека и карта" loading="lazy"></div>
+          <h3>PERO: классика как игра</h3>
+          <p>Веб-приложение, HTML, CSS и JavaScript</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="wrap">
+      <h2 class="h2">Как я работаю</h2>
+      <p class="lead">Обычно от первого сообщения до готовой работы проходит 1–3 дня.</p>
+      <ol class="steps">
+        <li><h3>Бриф</h3><p>Вы рассказываете о задаче, я задаю вопросы и называю цену и срок.</p></li>
+        <li><h3>Эскиз</h3><p>Показываю идею бесплатно, чтобы вы увидели направление до оплаты.</p></li>
+        <li><h3>Работа и правки</h3><p>После предоплаты 50%. Две правки входят в стоимость.</p></li>
+        <li><h3>Сдача</h3><p>Передаю файлы или публикую сам. Вы оплачиваете остаток.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2 class="h2">Напишите мне</h2>
+        <p class="lead">Опишите задачу в форме, напишите в Telegram, во ВКонтакте или на почту. Отвечаю в тот же день.</p>
+        <div class="direct">
+          <a class="btn btn--dark" href="https://t.me/ystrmskkkkkk" target="_blank" rel="noopener" data-haptic>Написать в Telegram</a>
+          <a class="btn btn--dark" href="https://vk.ru/ystrmskkkkkkkk" target="_blank" rel="noopener" data-haptic>Написать во ВКонтакте</a>
+          <button class="btn btn--dark" type="button" id="copyMail" data-mail="Dobje1971@gmail.com" data-haptic>Dobje1971@gmail.com</button>
+        </div>
+      </div>
+
+      <form class="brief" id="brief" novalidate>
+        <div class="field">
+          <label for="f-name">Ваше имя</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-company">Компания</label>
+          <input id="f-company" name="company" autocomplete="organization">
+        </div>
+        <div class="field wide">
+          <label>Что нужно</label>
+          <div class="chips" id="chips">
+            <label><input type="checkbox" name="svc" value="Новогодний пакет"><span>Новогодний пакет</span></label>
+            <label><input type="checkbox" name="svc" value="Дизайн для соцсетей"><span>Дизайн для соцсетей</span></label>
+            <label><input type="checkbox" name="svc" value="Сайт или лендинг"><span>Сайт</span></label>
+            <label><input type="checkbox" name="svc" value="Тексты"><span>Тексты</span></label>
+            <label><input type="checkbox" name="svc" value="Telegram-бот"><span>Telegram-бот</span></label>
+            <label><input type="checkbox" name="svc" value="Фирменный стиль"><span>Фирменный стиль</span></label>
+            <label><input type="checkbox" name="svc" value="Автоматизация"><span>Автоматизация</span></label>
+          </div>
+        </div>
+        <div class="field wide">
+          <label for="f-msg">Коротко о задаче</label>
+          <textarea id="f-msg" name="msg" placeholder="Например: нужна обложка и 5 постов для группы кофейни, ссылка vk.com/…"></textarea>
+        </div>
+        <div class="send">
+          <button class="btn btn--dark" type="submit" data-haptic>Отправить в Telegram</button>
+          <span class="hint">Бриф скопируется, и откроется Telegram. Вставьте его в сообщение.</span>
+          <span class="err" id="err" role="alert"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="sign">Тимофей</span>
+    <span>Томск, 2026</span>
+  </div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="pic" id="sheetPic"></div>
+  <div class="body">
+    <h3 id="sheetTitle" tabindex="-1"></h3>
+    <dl>
+      <div><dt>Задача</dt><dd id="sheetTask"></dd></div>
+      <div><dt>Что сделал</dt><dd id="sheetDid"></dd></div>
+      <div><dt>Срок</dt><dd id="sheetTime"></dd></div>
+      <div><dt>Результат</dt><dd id="sheetResult"></dd></div>
+    </dl>
+    <div class="row">
+      <a class="btn" href="#" id="sheetLink" target="_blank" rel="noopener" hidden data-haptic>Открыть приложение</a>
+      <a class="btn btn--ghost" href="#" id="sheetCode" target="_blank" rel="noopener" hidden data-haptic>Код на GitHub</a>
+      <a class="btn" href="#contact" id="sheetOrder" data-haptic>Хочу так же</a>
+      <button class="btn btn--ghost" type="button" id="sheetClose" data-haptic>Закрыть</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const TELEGRAM = "https://t.me/ystrmskkkkkk";
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const buzz = (p = 8) => { if ("vibrate" in navigator && !reduce) navigator.vibrate(p); };
+
+  // Тактильный отклик
+  document.addEventListener("pointerdown", e => { if (e.target.closest("[data-haptic]")) buzz(8); }, { passive: true });
+  document.addEventListener("change", e => { if (e.target.matches(".chips input")) buzz(e.target.checked ? 12 : 6); });
+
+  // Граница шапки при прокрутке
+  const top = $("top");
+  addEventListener("scroll", () => top.classList.toggle("is-scrolled", scrollY > 8), { passive: true });
+
+  // Тост
+  const toast = $("toast"); let t;
+  const say = msg => { toast.textContent = msg; toast.classList.add("is-on"); clearTimeout(t); t = setTimeout(() => toast.classList.remove("is-on"), 2400); };
+
+  // Фильтр работ (кнопки без работ скрываются сами)
+  const grid = $("workGrid");
+  document.querySelectorAll("[data-filter]").forEach(b => {
+    if (b.dataset.filter !== "all" && !grid.querySelector(`.work[data-cat="${b.dataset.filter}"]`)) b.hidden = true;
+  });
+  document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const f = b.dataset.filter;
+    grid.querySelectorAll(".work").forEach(w => w.hidden = f !== "all" && w.dataset.cat !== f);
+  }));
+
+  // Новогодний раздел: счётчик дней и сравнение обложек
+  const daysEl = $("daysLeft");
+  if (daysEl) {
+    const now = new Date(), ny = new Date(now.getFullYear() + 1, 0, 1);
+    const d = Math.ceil((ny - now) / 864e5);
+    const n10 = d % 10, n100 = d % 100;
+    const word = n10 === 1 && n100 !== 11 ? "день" : n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? "дня" : "дней";
+    daysEl.textContent = d;
+    $("daysLabel").textContent = `${word} до Нового года`;
+  }
+  const cover = $("cover"), range = $("cut");
+  if (cover) {
+    let zone = 1;
+    range.addEventListener("input", () => {
+      const v = +range.value;
+      cover.classList.remove("peek");
+      cover.style.setProperty("--cut", v + "%");
+      const z = v < 15 ? 0 : v > 85 ? 2 : 1;
+      if (z !== zone) { buzz(z === 1 ? 6 : 14); zone = z; }
+    });
+    range.addEventListener("pointerdown", () => cover.classList.add("is-dragging"));
+    addEventListener("pointerup", () => cover.classList.remove("is-dragging"));
+    cover.addEventListener("animationend", () => cover.classList.remove("peek"));
+    // Ползунок один раз качнётся, когда раздел появится на экране
+    if (!reduce && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => {
+        if (es[0].isIntersecting) { cover.classList.add("peek"); io.disconnect(); }
+      }, { threshold: .6 });
+      io.observe(cover);
+    }
+  }
+
+  // Кнопка «Заказать» в услуге отмечает её в брифе
+  document.querySelectorAll("[data-service]").forEach(a => a.addEventListener("click", () => {
+    const box = document.querySelector(`.chips input[value="${a.dataset.service}"]`);
+    if (box) box.checked = true;
+  }));
+
+  // Шторка
+  const sheet = $("sheet");
+  grid.addEventListener("click", e => {
+    const w = e.target.closest(".work"); if (!w) return;
+    for (const k of ["Title","Task","Did","Time","Result"]) {
+      const v = w.dataset[k.toLowerCase()] || "";
+      $("sheet" + k).textContent = v;
+      if (k !== "Title") $("sheet" + k).parentElement.hidden = !v;
+    }
+    for (const [id, key] of [["sheetLink", "link"], ["sheetCode", "code"]]) {
+      $(id).hidden = !w.dataset[key];
+      if (w.dataset[key]) $(id).href = w.dataset[key];
+    }
+    $("sheetOrder").hidden = !!w.dataset.link;
+    const pic = $("sheetPic");
+    if (w.dataset.images) {
+      const items = w.dataset.images.split(";").map(x => x.split("|"));
+      pic.classList.add("has-gallery");
+      pic.innerHTML = `<div class="gallery" id="gal">${items.map(([src, cap]) =>
+        `<figure><img src="${src}" alt="${cap}"></figure>`).join("")}</div>
+        <div class="gal-bar"><span class="gal-cap" id="galCap"></span>
+        <div class="gal-nav"><button type="button" id="galPrev" aria-label="Предыдущая"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="galNext" aria-label="Следующая"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>`;
+      const gal = $("gal"); let cur = -1;
+      const show = () => {
+        const i = Math.round(gal.scrollLeft / gal.clientWidth);
+        if (i === cur) return;
+        if (cur !== -1) buzz(6);
+        cur = i;
+        $("galCap").textContent = `${i + 1} из ${items.length}. ${items[i][1]}`;
+        $("galPrev").disabled = i === 0;
+        $("galNext").disabled = i === items.length - 1;
+      };
+      gal.addEventListener("scroll", show, { passive: true });
+      $("galPrev").addEventListener("click", () => gal.scrollBy({ left: -gal.clientWidth, behavior: reduce ? "auto" : "smooth" }));
+      $("galNext").addEventListener("click", () => gal.scrollBy({ left: gal.clientWidth, behavior: reduce ? "auto" : "smooth" }));
+      requestAnimationFrame(show);
+    } else {
+      pic.classList.remove("has-gallery");
+      pic.innerHTML = w.querySelector(".pic").innerHTML;
+    }
+    sheet.showModal(); $("sheetTitle").focus({ preventScroll: true }); sheet.scrollTop = 0;
+  });
+  const closeSheet = () => {
+    if (!sheet.open) return;
+    if (reduce) return sheet.close();
+    sheet.classList.add("is-closing");
+    sheet.addEventListener("animationend", () => { sheet.classList.remove("is-closing"); sheet.close(); }, { once: true });
+  };
+  $("sheetClose").addEventListener("click", closeSheet);
+  $("sheetOrder").addEventListener("click", closeSheet);
+  sheet.addEventListener("click", e => { if (e.target === sheet) closeSheet(); });
+  sheet.addEventListener("cancel", e => { e.preventDefault(); closeSheet(); });
+  let y0 = null;
+  sheet.addEventListener("touchstart", e => { if (sheet.scrollTop <= 0 && !e.target.closest(".gallery")) y0 = e.touches[0].clientY; }, { passive: true });
+  sheet.addEventListener("touchmove", e => { if (y0 !== null) sheet.style.transform = `translateY(${Math.max(0, e.touches[0].clientY - y0)}px)`; }, { passive: true });
+  sheet.addEventListener("touchend", e => {
+    if (y0 === null) return;
+    const dy = e.changedTouches[0].clientY - y0; sheet.style.transform = ""; y0 = null;
+    if (dy > 110) { buzz(10); closeSheet(); }
+  });
+
+  // Почта: копируется по нажатию, если не вышло — открывается почтовый клиент
+  $("copyMail").addEventListener("click", async e => {
+    const mail = e.currentTarget.dataset.mail;
+    try { await navigator.clipboard.writeText(mail); buzz([10, 40, 10]); say("Почта скопирована"); }
+    catch { location.href = "mailto:" + mail; }
+  });
+
+  // Бриф: собрать текст, скопировать, открыть Telegram
+  $("brief").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.currentTarget, err = $("err");
+    const name = f.elements["name"].value.trim();
+    const svcs = [...f.querySelectorAll('input[name="svc"]:checked')].map(i => i.value);
+    const msg = f.elements["msg"].value.trim();
+    if (!name) { err.textContent = "Укажите имя, чтобы я знал, как к вам обращаться."; buzz([20, 60, 20]); f.elements["name"].focus(); return; }
+    if (!svcs.length && !msg) { err.textContent = "Выберите услугу или опишите задачу."; buzz([20, 60, 20]); return; }
+    err.textContent = "";
+    const text = [
+      `Здравствуйте! Меня зовут ${name}` + (f.elements["company"].value.trim() ? `, компания «${f.elements["company"].value.trim()}»` : "") + ".",
+      svcs.length ? `Интересует: ${svcs.join(", ")}.` : "",
+      msg
+    ].filter(Boolean).join("\n");
+    try { await navigator.clipboard.writeText(text); say("Бриф скопирован, вставьте его в чат"); } catch {}
+    buzz([10, 40, 10]);
+    setTimeout(() => window.open(TELEGRAM, "_blank", "noopener"), 500);
+  });
+})();
+</script>
+</body>
+</html>
